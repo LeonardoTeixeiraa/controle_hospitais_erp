@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏥 Hospital ERP
+# Hospital ERP
 
 ### Sistema web para gerenciamento de médicos e consultas hospitalares
 
@@ -10,11 +10,11 @@ Aplicação desenvolvida como trabalho da disciplina **Desenvolvimento Web III**
 
 ---
 
-## 📌 Sobre o projeto
+## Sobre o projeto
 
 O Hospital ERP é uma aplicação web para organizar informações de um hospital em um só lugar. Permite autenticar usuários e realizar operações de cadastro, consulta, atualização e remoção lógica de **médicos** e **consultas**. A interface é renderizada no servidor e se comunica com uma API REST.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 - Autenticação com token JWT.
 - Cadastro e gerenciamento de médicos, com nome, CRM e especialidade.
@@ -22,7 +22,7 @@ O Hospital ERP é uma aplicação web para organizar informações de um hospita
 - Interface com páginas para listar, cadastrar, editar e visualizar registros.
 - Persistência dos dados em PostgreSQL.
 
-## 🧰 Tecnologias
+## Tecnologias
 
 | Tecnologia | Uso no projeto |
 |---|---|
@@ -39,7 +39,7 @@ O Hospital ERP é uma aplicação web para organizar informações de um hospita
 
 ## 🐳 Aplicação containerizada
 
-A aplicação é **containerizada**: o Docker Compose coordena quatro serviços — frontend, backend, PostgreSQL e pgAdmin — ligados por uma rede interna. O banco e os dados do pgAdmin usam volumes para persistência. Na primeira inicialização, o PostgreSQL executa `backend/databaseConfig.sql`, que cria as tabelas e insere um usuário de demonstração.
+A aplicação é **containerizada**: o Docker Compose coordena quatro serviços — frontend, backend, PostgreSQL e pgAdmin — ligados por uma rede interna. O banco e os dados do pgAdmin usam volumes para persistência.
 
 ## 🚀 Como executar
 
@@ -62,10 +62,17 @@ Crie o arquivo `.env` a partir do exemplo:
 ```bash
 cp .env.example .env
 ```
-
 Antes de iniciar, abra `.env` e substitua as senhas de exemplo (`DB_PASSWORD` e `PGADMIN_DEFAULT_PASSWORD`) e defina um valor próprio e seguro para `JWT_SECRET`. O arquivo `.env` contém credenciais locais e não deve ser compartilhado.
 
-### 3. Construa e inicie os containers
+### 3. Crie as tabelas do banco de dados:
+Acesse o PgAdmin4 no navegador:
+- **pgAdmin:** [http://localhost:8081](http://localhost:8081)
+
+(O pgAdmin é uma ferramenta opcional para administração do banco. As credenciais de acesso são as definidas em `PGADMIN_DEFAULT_EMAIL` e `PGADMIN_DEFAULT_PASSWORD` no `.env`.)
+
+Execute o SQL dentro do arquivo em `backend/databaseConfig.sql` dentro do postgres (Pode ser via PgAdmin) para fazer a criação das tabelas.
+
+### 4. Construa e inicie os containers
 
 ```bash
 docker compose up -d --build
@@ -78,13 +85,10 @@ docker compose ps
 docker compose logs -f
 ```
 
-### 4. Acesse no navegador
+### 5. Acesse no navegador
 
 - **Aplicação:** [http://localhost:40100](http://localhost:40100) — redireciona para a página de login.
 - **API:** `http://localhost:40000`
-- **pgAdmin:** [http://localhost:8081](http://localhost:8081)
-
-O pgAdmin é uma ferramenta opcional para administração do banco. As credenciais de acesso são as definidas em `PGADMIN_DEFAULT_EMAIL` e `PGADMIN_DEFAULT_PASSWORD` no `.env`.
 
 > **Login de demonstração:** `user1` / `1234` (definido pelo script inicial do banco). Troque ou remova essas credenciais antes de usar em qualquer ambiente compartilhado ou de produção.
 
@@ -213,4 +217,4 @@ Authorization: Bearer <token>
 
 ---
 
-<p align="center">Projeto acadêmico — Desenvolvimento Web III</p>
+<p>Projeto acadêmico — Desenvolvimento Web III</p>
